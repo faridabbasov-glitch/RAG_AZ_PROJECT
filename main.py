@@ -452,8 +452,7 @@ def chunk_text_with_metadata(text, chunk_size=500, overlap_words=8):
         start_idx = max(start_idx + 1, idx - overlap_words)
     return chunks
 
-# --- DATA PROSESİNG ---
-# 'text' dəyişəninin yuxarıda təyin olunduğunu fərz edirik
+
 chunks = chunk_text_with_metadata(text)
 texts = [c["text"] for c in chunks]
 embeddings = embed_model.encode(texts, convert_to_numpy=True).astype("float32")
@@ -467,7 +466,7 @@ system_prompt = """Siz Azərbaycan Respublikasının AI Strategiyası (2025-2028
 Suala YALNIZ təqdim olunan kontekst əsasında cavab verin. 
 Kontekstdə olmayan heç bir məlumatı əlavə etməyin. Cavabı Azərbaycan dilində yazın."""
 
-# --- CHAT DÖVRÜ ---
+
 print("Sistem hazırdır. Sualınızı verə bilərsiniz (Çıxış üçün 'exit' yazın).")
 
 while True:
@@ -475,12 +474,12 @@ while True:
     if query.lower() == "exit":
         break
 
-    # Retrieval (Axtarış)
+    
     query_vec = embed_model.encode([query]).astype("float32")
     faiss.normalize_L2(query_vec)
     scores, indices = faiss_index.search(query_vec, 10)
 
-    # Reranking
+    
     top10_chunks = [chunks[idx] for idx in indices[0]]
     rerank_pairs = [(query, c["text"]) for c in top10_chunks]
     rerank_scores = reranker.predict(rerank_pairs)
@@ -489,7 +488,7 @@ while True:
     top3_indices = [i for i, score in indexed_reranked[:3]]
     top3_chunks = [top10_chunks[i] for i in top3_indices]
 
-    # LLM Generation
+    
     context = "\n\n---\n\n".join([f"[Bölmə: {c['metadata']['section_name']}]\n{c['text']}" for c in top3_chunks])
     user_prompt = f"CONTEXT:\n{context}\n\nQUESTION: {query}\n\nAnswer strictly based on the context in Azerbaijani."
 

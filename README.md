@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
 ![FAISS](https://img.shields.io/badge/Vector_DB-FAISS-00BFFF?style=flat)
 ![Groq](https://img.shields.io/badge/LLM-Llama_3.1_8B-F54E42?style=flat)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+
 
 This project implements a Retrieval-Augmented Generation (RAG) pipeline that answers user questions strictly based on Azerbaijan's official AI Strategy document (Sections 1–7). The system minimizes hallucination by grounding every response in semantically retrieved, reranked context passages.
 

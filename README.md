@@ -83,22 +83,22 @@ exit
 
 ## Phase Details
 
-**Phase 1 — Chunking**
+**Phase 1 - Chunking**
 - Chunk size: ~500 characters
 - Overlap: ~50 characters (8 words) between chunks
 - Each chunk tagged with source section name
 
-**Phase 2 — Embedding & Retrieval**
+**Phase 2 - Embedding & Retrieval**
 - `paraphrase-multilingual-MiniLM-L12-v2` chosen for Azerbaijani language support
 - L2-normalized vectors stored in FAISS for cosine similarity search
 - Top-10 candidates retrieved per query
 
-**Phase 3 — Reranking**
+**Phase 3 - Reranking**
 - Cross-Encoder jointly processes `(query, chunk)` pairs
 - More accurate than bi-encoder scoring alone
 - Top-3 chunks selected as final context
 
-**Phase 4 — Generation**
+**Phase 4 - Generation**
 - System prompt enforces context-only, Azerbaijani-language answers
 - `temperature=0.1` for factual, deterministic output
 

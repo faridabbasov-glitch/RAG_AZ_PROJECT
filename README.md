@@ -42,29 +42,42 @@ User Query
 
 ## Installation
 
-**1. Clone the repository**
+### 1. Clone the repository
 ```bash
 git clone https://github.com/faridabbasov-glitch/RAG_AZ_PROJECT.git
 cd RAG_AZ_PROJECT
 ```
 
-**2. Install dependencies**
+### 2. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-**3. Add your API key**
+
+### 3. Configure environment variables
+Create a `.env` file in the project root:
+```bash
+# Windows (PowerShell)
+New-Item .env -ItemType File
+
+# Linux / macOS
+touch .env
+```
+
+Then open it and add your API key:
 ```env
-# .env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-**4. Run**
+
+### 4. Run
 ```bash
 python main.py
 ```
+```
 
 ---
+```
 
 ## Usage
 ```

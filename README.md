@@ -121,7 +121,8 @@ exit
 ```
 RAG_AZ_PROJECT/
 ├── main.py            
-├── .env               
+├── .env
+├── data.txt
 ├── requirements.txt   
 └── README.md          
 ```
